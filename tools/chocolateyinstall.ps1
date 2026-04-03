@@ -9,8 +9,8 @@ if ($process) {
 }
 
 $toolsDir   = "$(Split-Path -parent $MyInvocation.MyCommand.Definition)"
-$url        = 'https://packages.fluentbit.io/windows/fluent-bit-4.1.0-win32.exe'
-$url64      = 'https://packages.fluentbit.io/windows/fluent-bit-4.1.0-win64.exe'
+$url        = 'https://packages.fluentbit.io/windows/fluent-bit-5.0.2-win32.exe'
+$url64      = 'https://packages.fluentbit.io/windows/fluent-bit-5.0.2-win64.exe'
 
 $packageArgs = @{
   packageName   = $env:ChocolateyPackageName
@@ -19,9 +19,9 @@ $packageArgs = @{
   url           = $url
   url64bit      = $url64
   softwareName  = 'fluent-bit*'
-  checksum      = '963D3616FF242EFF30BA4302D50FE552F5C2AE19AECA233C7D5D35B122AEE840'
+  checksum      = '11117FD08B65992D93EDFD69FDC7735223C74B32A2C42C50E99EDCD458B354CA'
   checksumType  = 'sha256'
-  checksum64    = '7DD9DEF0E07B0B2852DDCF66916AD00CA5133AF6F8DB630801991356A8DEFFE5'
+  checksum64    = '917467E1F3083E4CE172C9E38F49B2C547CDC2FA6386B97EF1960989C1AA7E6C'
   checksumType64= 'sha256'
   silentArgs    = "/S"
   validExitCodes= @(0, 3010, 1641)
@@ -58,3 +58,4 @@ New-Service $ServiceName -BinaryPathName "`"$ExecutablePath`" -c `"$ConfigPath`"
 Start-Service -Name $ServiceName
 
 Write-Host "Fluent Bit service created successfully." -ForegroundColor Green
+
